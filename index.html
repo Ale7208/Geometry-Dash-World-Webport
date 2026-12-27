@@ -92,7 +92,7 @@ async function start() {
   const apkPath = '/data/app/' + cfg.package + '/base.apk';
   let image = null, apk = null;
   try {
-    [image, apk, Module.gameCode] = await Promise.all([fetchBytes('image.bin'), loadParts('assets'), loadParts('code')]);
+    [image, apk, Module.gameCode] = await Promise.all([fetchBytes('assets/image.bin'), loadParts('assets'), loadParts('code')]);
     if (cfg.creditOffset && cfg.portCredit) {
       const offset = cfg.creditOffset;
       const cases = image.subarray(cfg.tipTable, cfg.tipTable + 5);
