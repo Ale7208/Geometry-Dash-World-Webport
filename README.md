@@ -23,18 +23,6 @@ The original webport was published by [phaymq](https://github.com/phaymq). This 
 
 The first load downloads a large amount of data and may take several minutes. Performance and compatibility depend on the browser and device.
 
-## Controls
-
-| Input | Action |
-|---|---|
-| Mouse click / touch | Jump and interact with menus |
-| Space / Arrow Up / W | Jump |
-| Esc | Back / pause |
-
-## Updating
-
-The hosted version is updated when changes are pushed to the `main` branch. To update a local copy, pull the latest changes or download the repository again.
-
 ## Troubleshooting
 
 **The game does not start:** Update your browser, make sure JavaScript and WebAssembly are enabled, then reload the page.
@@ -44,16 +32,6 @@ The hosted version is updated when changes are pushed to the `main` branch. To u
 **Low performance:** Close other applications and browser tabs. Performance depends on the device's CPU, GPU and available memory.
 
 **Files fail to download:** Reload the page and check whether your network or browser blocks large file requests.
-
-## Game Information
-
-| Feature | Details |
-|---|---|
-| Game | Geometry Dash World |
-| Type | Browser webport |
-| Platform | Web |
-| Runtime | JavaScript, WebAssembly |
-| Hosting | Cloudflare Pages |
 
 ## Credits and Disclaimer
 
