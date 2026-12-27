@@ -9,13 +9,15 @@
 html,body,canvas,#overlay{margin:0;width:100%;height:100%;background:#000;overflow:hidden}
 canvas{display:block;touch-action:none;outline:none}
 #overlay{position:fixed;inset:0;display:grid;place-items:center;color:white;font:16px system-ui}
-#overlay:empty::after{content:'';width:36px;height:36px;border:3px solid #343943;border-top-color:white;border-radius:50%;animation:spin .85s linear infinite}
+#loader{display:flex;flex-direction:column;align-items:center;gap:16px}
+#spinner{width:36px;height:36px;border:3px solid #343943;border-top-color:white;border-radius:50%;animation:spin .85s linear infinite}
+#progress{font-size:14px;font-variant-numeric:tabular-nums;color:#fff}
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
 <canvas id="canvas" tabindex="0"></canvas>
-<div id="overlay"></div>
+<div id="overlay"><div id="loader"><div id="spinner"></div><div id="progress">0%</div></div></div>
 <script src="threadless.js"></script>
 <script>
 'use strict';
@@ -46,14 +48,28 @@ function gameRequest(path, options) {
 
 const $ = id => document.getElementById(id);
 let cfg;
+let progressLoaded = 0;
+let progressTotal = 0;
+function updateProgress() {
+  const percent = progressTotal ? Math.min(99, Math.floor(progressLoaded / progressTotal * 100)) : 0;
+  $('progress').textContent = percent + '%';
+}
 function failed() {
   $('overlay').style.display = 'grid';
   $('overlay').textContent = 'Unable to start the game. Please reload.';
 }
-async function fetchBytes(url) {
+async function fetchBytes(url, expectedLength = 0) {
   const response = await fetch(url);
   if (!response.ok) throw Error();
-  return new Uint8Array(await response.arrayBuffer());
+  const reportedLength = Number(response.headers.get('content-length')) || expectedLength;
+  if (!expectedLength && reportedLength) {
+    progressTotal += reportedLength;
+    updateProgress();
+  }
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  progressLoaded += bytes.length;
+  updateProgress();
+  return bytes;
 }
 
 async function loadParts(key) {
@@ -63,8 +79,9 @@ async function loadParts(key) {
   async function read() {
     while (next < files.length) {
       const i = next++;
-      const bytes = await fetchBytes(files[i]);
       const offset = i * cfg.partSize;
+      const expectedLength = Math.min(cfg.partSize, length - offset);
+      const bytes = await fetchBytes(files[i], expectedLength);
       if (bytes.length !== Math.min(cfg.partSize, length - offset)) throw Error();
       result.set(bytes, offset);
     }
@@ -75,6 +92,9 @@ async function loadParts(key) {
 async function start() {
   cfg = await (await fetch('game.json')).json();
   document.title = cfg.title;
+  progressLoaded = 0;
+  progressTotal = cfg.parts.assets.length + cfg.parts.code.length;
+  updateProgress();
   if (!crossOriginIsolated && !window.threadless) return failed();
   window.Module = window.Module || {};
   try { Module.androidAudio = {ctx: new AudioContext({sampleRate: 48000, latencyHint: 'interactive'})}; } catch (e) {}
