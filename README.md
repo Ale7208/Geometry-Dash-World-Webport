@@ -4,7 +4,7 @@
 
 ## Play Online
 
-**[Play Geometry Dash World](https://geometry-dash-world-webport.pages.dev)**
+**[Play Geometry Dash World](https://gd-world-webport.pages.dev)**
 
 The hosted version is deployed from this repository using Cloudflare Pages.
 
