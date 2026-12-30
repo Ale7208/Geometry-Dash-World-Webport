@@ -27,23 +27,6 @@ The first load downloads a large amount of data and may take several minutes. Lo
 
 The project is intended for modern browsers. Chrome, Edge and Firefox are the primary browsers to try. Other browsers may work, but compatibility and performance can vary.
 
-## Game Information
-
-| Feature | Details |
-|---|---|
-| Game | Geometry Dash World |
-| Project type | Browser webport |
-| Platform | Web browser |
-| Runtime | JavaScript and WebAssembly |
-| Game data | `assets/` |
-| Hosting | Cloudflare Pages |
-
-## Updating
-
-The hosted version is updated when changes are published to the repository and deployed.
-
-If you use a downloaded copy or a fork, it will not update automatically. Download or pull the latest repository files to get the newest version.
-
 ## Troubleshooting
 
 **The game does not start:** Update your browser, make sure JavaScript and WebAssembly are enabled, and reload the page.
